@@ -66,12 +66,7 @@ while True:
             elif customer_name == "":
                 print("Tên khách hàng không được để trống")
 
-            elif (
-                not balance_input.isdigit()
-                or not term_input.isdigit()
-                or int(balance_input) <= 0
-                or int(term_input) <= 0
-            ):
+            elif ( not balance_input.isdigit() or not term_input.isdigit() or int(balance_input) <= 0 or int(term_input) <= 0):
                 print("Số tiền gửi hoặc kỳ hạn không hợp lệ")
 
             elif not interest_input.replace(".", "", 1).isdigit() or float(interest_input) <= 0:
@@ -92,9 +87,7 @@ while True:
                 print("Mở sổ tiết kiệm thành công!")
 
         case "3":
-            account_id = input(
-                "Nhập mã sổ tiết kiệm cần cập nhật: "
-            ).strip().upper()
+            account_id = input("Nhập mã sổ tiết kiệm cần cập nhật: " ).strip().upper()
 
             account_found = None
 
@@ -110,31 +103,18 @@ while True:
                 print("Không thể cập nhật sổ tiết kiệm đã tất toán!")
 
             else:
-                customer_name = input(
-                    "Nhập tên khách hàng mới: "
-                ).strip()
+                customer_name = input("Nhập tên khách hàng mới: ").strip()
 
-                balance_input = input(
-                    "Nhập số tiền gửi mới: "
-                )
+                balance_input = input( "Nhập số tiền gửi mới: ")
 
-                term_input = input(
-                    "Nhập kỳ hạn mới theo tháng: "
-                )
+                term_input = input("Nhập kỳ hạn mới theo tháng: ")
 
-                interest_input = input(
-                    "Nhập lãi suất năm mới: "
-                )
+                interest_input = input( "Nhập lãi suất năm mới: ")
 
                 if customer_name == "":
                     print("Tên khách hàng không được để trống")
 
-                elif (
-                    not balance_input.isdigit()
-                    or not term_input.isdigit()
-                    or int(balance_input) <= 0
-                    or int(term_input) <= 0
-                ):
+                elif (not balance_input.isdigit() or not term_input.isdigit() or int(balance_input) <= 0 or int(term_input) <= 0):
                     print("Số tiền gửi hoặc kỳ hạn không hợp lệ")
 
                 elif not interest_input.replace(".", "", 1).isdigit() or float(interest_input) <= 0:
@@ -149,9 +129,7 @@ while True:
                     print("Cập nhật sổ tiết kiệm thành công!")
 
         case "4":
-            account_id = input(
-                "Nhập mã sổ tiết kiệm cần tất toán/xóa: "
-            ).strip().upper()
+            account_id = input("Nhập mã sổ tiết kiệm cần tất toán/xóa: ").strip().upper()
 
             found = False
 
@@ -166,9 +144,7 @@ while True:
                 print("Không tìm thấy mã sổ tiết kiệm")
 
         case "5":
-            account_id = input(
-                "Nhập mã sổ tiết kiệm cần tính lãi: "
-            ).strip().upper()
+            account_id = input("Nhập mã sổ tiết kiệm cần tính lãi: ").strip().upper()
 
             account_found = None
 
@@ -184,13 +160,7 @@ while True:
                 print("Không thể thao tác với sổ tiết kiệm đã tất toán")
 
             else:
-                interest = (
-                    account_found["balance"]
-                    * account_found["interest_rate"]
-                    / 100
-                    * account_found["term_months"]
-                    / 12
-                )
+                interest = (account_found["balance"]* account_found["interest_rate"]/ 100* account_found["term_months"]/ 12 )
 
                 total = account_found["balance"] + interest
 
@@ -198,9 +168,7 @@ while True:
                 print(f"Tổng tiền nhận khi đến hạn: {total:,.0f}")
 
         case "6":
-            account_id = input(
-                "Nhập mã sổ tiết kiệm cần kiểm tra: "
-            ).strip().upper()
+            account_id = input("Nhập mã sổ tiết kiệm cần kiểm tra: ").strip().upper()
 
             account_found = None
 
